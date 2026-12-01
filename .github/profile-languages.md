@@ -11,15 +11,15 @@
 - [x] Java
 - [x] Rust
 - [x] Python
-- [ ] TypeScript
-- [ ] JavaScript
+- [x] TypeScript
+- [x] JavaScript
 - [ ] C++
-- [ ] C
+- [x] C
 - [ ] Kotlin
-- [ ] Shell
-- [ ] Swift
+- [x] Shell
+- [x] Swift
 - [ ] Vue
 - [ ] CSS
-- [ ] HTML
+- [x] HTML
 - [ ] C#
 - [ ] Lua
