@@ -1,73 +1,73 @@
 {
   "username": "xiaoyumuxi",
   "scope": "source-code additions in merged pull requests",
-  "merged_pull_requests": 954,
-  "total_additions": 1418168,
+  "merged_pull_requests": 968,
+  "total_additions": 1436834,
   "languages": [
     {
       "language": "Go",
-      "additions": 679337,
-      "percentage": 47.9024
+      "additions": 690256,
+      "percentage": 48.0401
     },
     {
       "language": "Rust",
-      "additions": 389536,
-      "percentage": 27.4675
+      "additions": 396611,
+      "percentage": 27.6031
     },
     {
       "language": "Swift",
-      "additions": 245398,
-      "percentage": 17.3039
+      "additions": 245958,
+      "percentage": 17.1181
     },
     {
       "language": "TypeScript",
       "additions": 30261,
-      "percentage": 2.1338
+      "percentage": 2.1061
     },
     {
       "language": "Java",
       "additions": 22358,
-      "percentage": 1.5765
+      "percentage": 1.5561
     },
     {
       "language": "JavaScript",
       "additions": 18696,
-      "percentage": 1.3183
+      "percentage": 1.3012
     },
     {
       "language": "CSS",
       "additions": 8924,
-      "percentage": 0.6293
+      "percentage": 0.6211
     },
     {
       "language": "Shell",
-      "additions": 7772,
-      "percentage": 0.548
+      "additions": 7884,
+      "percentage": 0.5487
     },
     {
       "language": "HTML",
       "additions": 7173,
-      "percentage": 0.5058
+      "percentage": 0.4992
     },
     {
       "language": "Vue",
       "additions": 4400,
-      "percentage": 0.3103
+      "percentage": 0.3062
     },
     {
       "language": "Python",
       "additions": 3166,
-      "percentage": 0.2232
+      "percentage": 0.2203
     },
     {
       "language": "C",
       "additions": 1021,
-      "percentage": 0.072
+      "percentage": 0.0711
     },
     {
       "language": "Kotlin",
       "additions": 79,
-      "percentage": 0.0056
+      "percentage": 0.0055
     },
     {
       "language": "C#",
