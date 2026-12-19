@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import time
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
@@ -12,6 +13,61 @@ from xml.sax.saxutils import escape
 
 API_ROOT = "https://api.github.com"
 MAX_PROFILE_LANGUAGES = 5
+MAX_ATTEMPTS = 4
+RETRYABLE_STATUS_CODES = {429, 500, 502, 503, 504}
+
+PR_LANGUAGES_QUERY = """
+query($username: String!, $cursor: String) {
+  user(login: $username) {
+    pullRequests(
+      states: [MERGED]
+      first: 100
+      after: $cursor
+      orderBy: {field: CREATED_AT, direction: DESC}
+    ) {
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
+      nodes {
+        number
+        repository {
+          nameWithOwner
+        }
+        files(first: 100) {
+          pageInfo {
+            hasNextPage
+            endCursor
+          }
+          nodes {
+            path
+            additions
+          }
+        }
+      }
+    }
+  }
+}
+"""
+
+PR_FILES_QUERY = """
+query($owner: String!, $name: String!, $number: Int!, $cursor: String) {
+  repository(owner: $owner, name: $name) {
+    pullRequest(number: $number) {
+      files(first: 100, after: $cursor) {
+        pageInfo {
+          hasNextPage
+          endCursor
+        }
+        nodes {
+          path
+          additions
+        }
+      }
+    }
+  }
+}
+"""
 
 LANGUAGE_COLORS = {
     "C": "#A8B9CC",
@@ -60,7 +116,7 @@ EXTENSION_LANGUAGE = {
 }
 
 
-def github_get(path, token=None):
+def github_headers(token=None):
     headers = {
         "Accept": "application/vnd.github+json",
         "User-Agent": "xiaoyumuxi-profile-card-generator",
@@ -68,20 +124,81 @@ def github_get(path, token=None):
     }
     if token:
         headers["Authorization"] = f"Bearer {token}"
+    return headers
 
-    request = Request(f"{API_ROOT}{path}", headers=headers)
-    try:
-        with urlopen(request, timeout=30) as response:
-            return json.load(response)
-    except HTTPError as error:
-        details = error.read().decode("utf-8", errors="replace")
-        raise RuntimeError(
-            f"GitHub API returned {error.code} for {path}: {details}"
-        ) from error
-    except URLError as error:
-        raise RuntimeError(
-            f"Could not reach GitHub API for {path}: {error.reason}"
-        ) from error
+
+def send_request(request, description):
+    for attempt in range(MAX_ATTEMPTS):
+        try:
+            with urlopen(request, timeout=60) as response:
+                return json.load(response)
+        except HTTPError as error:
+            details = error.read().decode("utf-8", errors="replace")
+            message = (
+                f"GitHub API returned {error.code} for {description}: {details}"
+            )
+            if error.code not in RETRYABLE_STATUS_CODES or attempt == MAX_ATTEMPTS - 1:
+                raise RuntimeError(message) from error
+            delay = 2 ** attempt
+            print(
+                f"Warning: GitHub API returned {error.code} for {description}; "
+                f"retrying in {delay}s"
+            )
+        except URLError as error:
+            message = (
+                f"Could not reach GitHub API for {description}: {error.reason}"
+            )
+            if attempt == MAX_ATTEMPTS - 1:
+                raise RuntimeError(message) from error
+            delay = 2 ** attempt
+            print(
+                f"Warning: could not reach GitHub API for {description}: "
+                f"{error.reason}; retrying in {delay}s"
+            )
+        time.sleep(delay)
+
+    raise RuntimeError(f"GitHub API request failed for {description}")
+
+
+def github_get(path, token=None):
+    request = Request(f"{API_ROOT}{path}", headers=github_headers(token))
+    return send_request(request, path)
+
+
+def github_graphql(query, variables, token=None):
+    headers = github_headers(token)
+    headers["Content-Type"] = "application/json"
+    request = Request(
+        f"{API_ROOT}/graphql",
+        data=json.dumps({"query": query, "variables": variables}).encode("utf-8"),
+        headers=headers,
+        method="POST",
+    )
+
+    for attempt in range(MAX_ATTEMPTS):
+        result = send_request(request, "GraphQL query")
+        errors = result.get("errors")
+        if not errors:
+            return result["data"]
+
+        details = "; ".join(
+            error.get("message", str(error)) for error in errors
+        )
+        transient = any(
+            "something went wrong" in error.get("message", "").lower()
+            for error in errors
+        )
+        if transient and attempt < MAX_ATTEMPTS - 1:
+            delay = 2 ** attempt
+            print(
+                f"Warning: GitHub GraphQL API returned a transient error; "
+                f"retrying in {delay}s"
+            )
+            time.sleep(delay)
+            continue
+        raise RuntimeError(f"GitHub GraphQL API returned errors: {details}")
+
+    raise RuntimeError("GitHub GraphQL API request failed")
 
 
 def github_search_count(query, token=None):
@@ -120,53 +237,59 @@ def load_display_languages(path):
     return selected[:MAX_PROFILE_LANGUAGES]
 
 
+def add_file_languages(languages, files):
+    for changed_file in files:
+        language = language_from_filename(changed_file["path"])
+        if not language:
+            continue
+
+        additions = changed_file.get("additions", 0)
+        languages[language] = languages.get(language, 0) + additions
+
+
 def collect_pr_languages(username, token=None):
     languages = {}
-    query = f"is:pr author:{username} is:merged"
-    page = 1
+    merged_pull_requests = 0
+    cursor = None
 
     while True:
-        params = urlencode({"q": query, "per_page": 100, "page": page})
-        result = github_get(f"/search/issues?{params}", token)
-        pull_requests = result.get("items", [])
-
-        if not pull_requests:
+        data = github_graphql(
+            PR_LANGUAGES_QUERY,
+            {"username": username, "cursor": cursor},
+            token,
+        )
+        connection = (data.get("user") or {}).get("pullRequests")
+        if not connection:
             break
 
-        for pull_request in pull_requests:
-            repo_path = pull_request["repository_url"].split("/repos/", 1)[1]
-            pull_number = pull_request["number"]
-            file_page = 1
+        for pull_request in connection["nodes"]:
+            merged_pull_requests += 1
+            files = pull_request["files"]
+            add_file_languages(languages, files["nodes"])
 
-            while True:
-                files = github_get(
-                    f"/repos/{repo_path}/pulls/{pull_number}/files"
-                    f"?per_page=100&page={file_page}",
+            file_page_info = files["pageInfo"]
+            owner, name = pull_request["repository"]["nameWithOwner"].split("/", 1)
+            while file_page_info["hasNextPage"]:
+                file_data = github_graphql(
+                    PR_FILES_QUERY,
+                    {
+                        "owner": owner,
+                        "name": name,
+                        "number": pull_request["number"],
+                        "cursor": file_page_info["endCursor"],
+                    },
                     token,
                 )
+                pull_request_files = file_data["repository"]["pullRequest"]["files"]
+                add_file_languages(languages, pull_request_files["nodes"])
+                file_page_info = pull_request_files["pageInfo"]
 
-                if not files:
-                    break
-
-                for changed_file in files:
-                    language = language_from_filename(changed_file["filename"])
-                    if not language:
-                        continue
-
-                    additions = changed_file.get("additions", 0)
-                    languages[language] = languages.get(language, 0) + additions
-
-                if len(files) < 100:
-                    break
-
-                file_page += 1
-
-        if len(pull_requests) < 100:
+        page_info = connection["pageInfo"]
+        if not page_info["hasNextPage"]:
             break
+        cursor = page_info["endCursor"]
 
-        page += 1
-
-    return languages
+    return languages, merged_pull_requests
 
 
 def collect_profile(username, token=None):
@@ -182,12 +305,9 @@ def collect_profile(username, token=None):
         and repo["owner"]["login"].lower() == username.lower()
     ]
 
-    languages = collect_pr_languages(username, token)
+    languages, pull_requests_merged = collect_pr_languages(username, token)
 
     pull_requests_opened = github_search_count(f"is:pr author:{username}", token)
-    pull_requests_merged = github_search_count(
-        f"is:pr author:{username} is:merged", token
-    )
     external_pull_requests = github_search_count(
         f"is:pr author:{username} -user:{username}", token
     )
