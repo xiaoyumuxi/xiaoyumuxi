@@ -1,6 +1,7 @@
 <div align="center">
 
-<img src="./assets/banner.png" width="100%" alt="Xiaoyumuxi — Go · Rust · Native Systems" />
+<img width="1728" height="576" alt="image" src="https://github.com/user-attachments/assets/faa74eeb-17a9-4790-9840-3a422fbff9d0" />
+
 
 <br />
 <br />
@@ -17,7 +18,7 @@
 
 ---
 
-## 🚀 核心作品与开源生态
+## 🚀 核心作品
 
 <table>
   <tr>
@@ -77,6 +78,3 @@
 
 <br />
 
-<div align="center">
-  <img src="./assets/footer.svg" width="100%" alt="Ship Fast · Stay Native · Build In Public" />
-</div>
