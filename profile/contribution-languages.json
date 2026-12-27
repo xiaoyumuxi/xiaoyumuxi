@@ -1,68 +1,68 @@
 {
   "username": "xiaoyumuxi",
   "scope": "source-code additions in merged pull requests",
-  "merged_pull_requests": 1529,
-  "total_additions": 2233184,
+  "merged_pull_requests": 1561,
+  "total_additions": 2240515,
   "languages": [
     {
       "language": "Go",
-      "additions": 1242789,
-      "percentage": 55.651
+      "additions": 1247729,
+      "percentage": 55.6894
     },
     {
       "language": "Rust",
-      "additions": 585811,
-      "percentage": 26.2321
+      "additions": 587284,
+      "percentage": 26.212
     },
     {
       "language": "Swift",
       "additions": 246733,
-      "percentage": 11.0485
+      "percentage": 11.0123
     },
     {
       "language": "TypeScript",
-      "additions": 34281,
-      "percentage": 1.5351
+      "additions": 34311,
+      "percentage": 1.5314
     },
     {
       "language": "Java",
-      "additions": 31583,
-      "percentage": 1.4143
+      "additions": 31609,
+      "percentage": 1.4108
     },
     {
       "language": "C",
       "additions": 27999,
-      "percentage": 1.2538
+      "percentage": 1.2497
     },
     {
       "language": "JavaScript",
       "additions": 18931,
-      "percentage": 0.8477
+      "percentage": 0.8449
     },
     {
       "language": "Python",
-      "additions": 11800,
-      "percentage": 0.5284
+      "additions": 12622,
+      "percentage": 0.5634
     },
     {
       "language": "Shell",
-      "additions": 11370,
-      "percentage": 0.5091
+      "additions": 11410,
+      "percentage": 0.5093
     },
     {
       "language": "CSS",
       "additions": 9515,
-      "percentage": 0.4261
+      "percentage": 0.4247
     },
     {
       "language": "HTML",
       "additions": 7730,
-      "percentage": 0.3461
+      "percentage": 0.345
     },
     {
       "language": "Vue",
       "additions": 4400,
-      "percentage": 0.197
+      "percentage": 0.1964
     },
     {
       "language": "Kotlin",
@@ -72,7 +72,7 @@
     {
       "language": "C++",
       "additions": 57,
-      "percentage": 0.0026
+      "percentage": 0.0025
     },
     {
       "language": "C#",
