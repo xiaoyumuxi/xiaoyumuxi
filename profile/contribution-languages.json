@@ -1,73 +1,73 @@
 {
   "username": "xiaoyumuxi",
   "scope": "source-code additions in merged pull requests",
-  "merged_pull_requests": 1561,
-  "total_additions": 2240515,
+  "merged_pull_requests": 1600,
+  "total_additions": 2309797,
   "languages": [
     {
       "language": "Go",
-      "additions": 1247729,
-      "percentage": 55.6894
+      "additions": 1308177,
+      "percentage": 56.636
     },
     {
       "language": "Rust",
-      "additions": 587284,
-      "percentage": 26.212
+      "additions": 595472,
+      "percentage": 25.7803
     },
     {
       "language": "Swift",
       "additions": 246733,
-      "percentage": 11.0123
+      "percentage": 10.682
     },
     {
       "language": "TypeScript",
-      "additions": 34311,
-      "percentage": 1.5314
+      "additions": 34334,
+      "percentage": 1.4865
     },
     {
       "language": "Java",
-      "additions": 31609,
-      "percentage": 1.4108
+      "additions": 31651,
+      "percentage": 1.3703
     },
     {
       "language": "C",
-      "additions": 27999,
-      "percentage": 1.2497
+      "additions": 28015,
+      "percentage": 1.2129
     },
     {
       "language": "JavaScript",
       "additions": 18931,
-      "percentage": 0.8449
+      "percentage": 0.8196
     },
     {
       "language": "Python",
-      "additions": 12622,
-      "percentage": 0.5634
+      "additions": 12964,
+      "percentage": 0.5613
     },
     {
       "language": "Shell",
-      "additions": 11410,
-      "percentage": 0.5093
+      "additions": 11426,
+      "percentage": 0.4947
     },
     {
       "language": "CSS",
       "additions": 9515,
-      "percentage": 0.4247
+      "percentage": 0.4119
     },
     {
       "language": "HTML",
       "additions": 7730,
-      "percentage": 0.345
+      "percentage": 0.3347
     },
     {
       "language": "Vue",
       "additions": 4400,
-      "percentage": 0.1964
+      "percentage": 0.1905
     },
     {
       "language": "Kotlin",
-      "additions": 138,
-      "percentage": 0.0062
+      "additions": 345,
+      "percentage": 0.0149
     },
     {
       "language": "C++",
