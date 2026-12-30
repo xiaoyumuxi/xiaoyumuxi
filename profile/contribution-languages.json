@@ -1,73 +1,73 @@
 {
   "username": "xiaoyumuxi",
   "scope": "source-code additions in merged pull requests",
-  "merged_pull_requests": 1605,
-  "total_additions": 2313904,
+  "merged_pull_requests": 1611,
+  "total_additions": 2323755,
   "languages": [
     {
       "language": "Go",
-      "additions": 1312202,
-      "percentage": 56.7094
+      "additions": 1318807,
+      "percentage": 56.7533
     },
     {
       "language": "Rust",
-      "additions": 595547,
-      "percentage": 25.7378
+      "additions": 598637,
+      "percentage": 25.7616
     },
     {
       "language": "Swift",
       "additions": 246733,
-      "percentage": 10.6631
+      "percentage": 10.6179
     },
     {
       "language": "TypeScript",
-      "additions": 34334,
-      "percentage": 1.4838
+      "additions": 34350,
+      "percentage": 1.4782
     },
     {
       "language": "Java",
-      "additions": 31651,
-      "percentage": 1.3679
+      "additions": 31689,
+      "percentage": 1.3637
     },
     {
       "language": "C",
       "additions": 28015,
-      "percentage": 1.2107
+      "percentage": 1.2056
     },
     {
       "language": "JavaScript",
       "additions": 18931,
-      "percentage": 0.8181
+      "percentage": 0.8147
     },
     {
       "language": "Python",
-      "additions": 12966,
-      "percentage": 0.5604
+      "additions": 13063,
+      "percentage": 0.5622
     },
     {
       "language": "Shell",
-      "additions": 11431,
-      "percentage": 0.494
+      "additions": 11436,
+      "percentage": 0.4921
     },
     {
       "language": "CSS",
       "additions": 9515,
-      "percentage": 0.4112
+      "percentage": 0.4095
     },
     {
       "language": "HTML",
       "additions": 7730,
-      "percentage": 0.3341
+      "percentage": 0.3327
     },
     {
       "language": "Vue",
       "additions": 4400,
-      "percentage": 0.1902
+      "percentage": 0.1893
     },
     {
       "language": "Kotlin",
       "additions": 345,
-      "percentage": 0.0149
+      "percentage": 0.0148
     },
     {
       "language": "C++",
