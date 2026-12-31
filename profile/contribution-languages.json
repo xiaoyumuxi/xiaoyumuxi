@@ -1,68 +1,68 @@
 {
   "username": "xiaoyumuxi",
   "scope": "source-code additions in merged pull requests",
-  "merged_pull_requests": 1611,
-  "total_additions": 2323755,
+  "merged_pull_requests": 1624,
+  "total_additions": 2333715,
   "languages": [
     {
       "language": "Go",
-      "additions": 1318807,
-      "percentage": 56.7533
+      "additions": 1328282,
+      "percentage": 56.9171
     },
     {
       "language": "Rust",
-      "additions": 598637,
-      "percentage": 25.7616
+      "additions": 599082,
+      "percentage": 25.6707
     },
     {
       "language": "Swift",
       "additions": 246733,
-      "percentage": 10.6179
+      "percentage": 10.5725
     },
     {
       "language": "TypeScript",
       "additions": 34350,
-      "percentage": 1.4782
+      "percentage": 1.4719
     },
     {
       "language": "Java",
       "additions": 31689,
-      "percentage": 1.3637
+      "percentage": 1.3579
     },
     {
       "language": "C",
       "additions": 28015,
-      "percentage": 1.2056
+      "percentage": 1.2004
     },
     {
       "language": "JavaScript",
       "additions": 18931,
-      "percentage": 0.8147
+      "percentage": 0.8112
     },
     {
       "language": "Python",
       "additions": 13063,
-      "percentage": 0.5622
+      "percentage": 0.5598
     },
     {
       "language": "Shell",
-      "additions": 11436,
-      "percentage": 0.4921
+      "additions": 11476,
+      "percentage": 0.4917
     },
     {
       "language": "CSS",
       "additions": 9515,
-      "percentage": 0.4095
+      "percentage": 0.4077
     },
     {
       "language": "HTML",
       "additions": 7730,
-      "percentage": 0.3327
+      "percentage": 0.3312
     },
     {
       "language": "Vue",
       "additions": 4400,
-      "percentage": 0.1893
+      "percentage": 0.1885
     },
     {
       "language": "Kotlin",
@@ -72,7 +72,7 @@
     {
       "language": "C++",
       "additions": 57,
-      "percentage": 0.0025
+      "percentage": 0.0024
     },
     {
       "language": "C#",
